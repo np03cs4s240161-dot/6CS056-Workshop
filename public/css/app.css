@@ -355,6 +355,28 @@ tbody tr:hover {
     text-align: center;
 }
 
+.list-search {
+    max-width: 26rem;
+}
+
+.list-feedback:empty {
+    margin: 0;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.pagination .btn:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
 .status {
     padding: 4px 9px;
     border-radius: 999px;

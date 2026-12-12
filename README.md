@@ -1,6 +1,12 @@
-# Workshop 4 · Authentication and course ownership
+# Workshop 5 · Course search and student pagination
 
 The Training Institute app uses session authentication for Blade pages and Sanctum tokens for the JSON API. Users manage their own courses. Admins can manage any course.
+
+## Dashboard search
+
+- **Courses** searches by course name. The authenticated `GET /courses/search` endpoint returns only courses the signed-in user can see. Clearing the search restores their full list.
+- **Students** loads 10 records at a time through the authenticated `GET /students/data` endpoint. Search matches names and email addresses and resets the list to page 1. Use **Previous** and **Next** to move through the matching records.
+- Both dashboards wait 300 ms after typing, cancel superseded requests and show a message when a request fails.
 
 ## Local setup
 
@@ -53,4 +59,4 @@ php artisan route:list --path=api
 php artisan test
 ```
 
-See the [Word test report](docs/workshop-4-test-report.docx) for screenshots and results.
+See the [Workshop 4 test report](docs/workshop-4-test-report.docx) for the authentication and API screenshots.

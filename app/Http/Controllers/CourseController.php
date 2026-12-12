@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Course\StoreCourseRequest;
 use App\Http\Requests\Course\UpdateCourseRequest;
 use App\Models\Course;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class CourseController extends Controller
@@ -16,6 +18,21 @@ class CourseController extends Controller
         return view('course.list', [
             'courses' => Course::visibleTo($request->user())->orderBy('name')->get(),
         ]);
+    }
+
+    public function search(Request $request): JsonResponse
+    {
+        $validated = $request->validate(['search' => ['nullable', 'string']]);
+        $search = $validated['search'] ?? '';
+
+        $courses = Course::visibleTo($request->user())->orderBy('name');
+
+        if ($search !== '') {
+            $term = strtr(Str::lower($search), ['!' => '!!', '%' => '!%', '_' => '!_']);
+            $courses->whereRaw("LOWER(name) LIKE ? ESCAPE '!'", ["%{$term}%"]);
+        }
+
+        return response()->json($courses->get(['id', 'name', 'duration', 'fee', 'difficulty', 'is_active']));
     }
 
     public function create(): View
